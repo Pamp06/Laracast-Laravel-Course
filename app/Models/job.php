@@ -2,39 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Support\Arr;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
-class Job
+class Job extends Model
 {
-    public static function all(): array
-    {
-        return [
-            [
-                'id' => 1,
-                'title' => 'Project Manager',
-                'salary' => '$80.000',
-            ],
-            [
-                'id' => 2,
-                'title' => 'Data Analyst',
-                'salary' => '$65.000',
-            ],
-            [
-                'id' => 3,
-                'title' => 'Software Engineer',
-                'salary' => '$50.000',
-            ],
-        ];
-    }
+    use HasFactory;
 
-    public static function find(int $id): array
-    {
-        $job = Arr::first(static::all(), fn ($job) => $job['id'] == $id);
+    protected $table = 'job_listings';
 
-        if (! $job) {
-            abort(404);
-        }
-
-        return $job;
-    }
+    protected $fillable = ['title', 'salary'];
 }
